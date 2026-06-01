@@ -1,0 +1,879 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Шпаргалка: Ўзбек тили — 8 ва 10 вариант</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Source+Sans+3:wght@400;600&display=swap');
+
+  :root {
+    --bg: #0f1117;
+    --card: #1a1d27;
+    --border: #2e3347;
+    --accent: #f5c842;
+    --accent2: #4ecdc4;
+    --text: #e8eaf0;
+    --muted: #8b90a7;
+    --correct: #4ade80;
+    --wrong: #f87171;
+    --var8: #e879f9;
+    --var10: #60a5fa;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Source Sans 3', sans-serif;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: var(--accent);
+    text-align: center;
+    margin-bottom: 6px;
+    letter-spacing: 1px;
+  }
+
+  .subtitle {
+    text-align: center;
+    color: var(--muted);
+    margin-bottom: 24px;
+    font-size: 0.9rem;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .tab {
+    padding: 10px 24px;
+    border-radius: 50px;
+    border: 2px solid var(--border);
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+    background: var(--card);
+    color: var(--muted);
+  }
+
+  .tab.var10.active { border-color: var(--var10); color: var(--var10); background: rgba(96,165,250,0.1); }
+  .tab.var8.active { border-color: var(--var8); color: var(--var8); background: rgba(232,121,249,0.1); }
+  .tab.theory.active { border-color: var(--accent); color: var(--accent); background: rgba(245,200,66,0.1); }
+  .tab:hover { opacity: 0.85; }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    position: relative;
+    transition: border-color 0.2s;
+  }
+
+  .card:hover { border-color: var(--muted); }
+
+  .q-num {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+  .q-text {
+    font-weight: 600;
+    font-size: 1rem;
+    margin-bottom: 12px;
+    color: var(--text);
+    line-height: 1.5;
+  }
+
+  .answer-block {
+    background: rgba(78,205,196,0.08);
+    border-left: 3px solid var(--accent2);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin-bottom: 8px;
+  }
+
+  .answer-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent2);
+    margin-bottom: 4px;
+  }
+
+  .answer-text {
+    color: var(--correct);
+    font-weight: 600;
+    font-size: 0.97rem;
+    line-height: 1.5;
+  }
+
+  .explain {
+    background: rgba(245,200,66,0.06);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin-top: 8px;
+  }
+
+  .explain-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+
+  .explain-text {
+    color: var(--muted);
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .badge.b { background: rgba(248,113,113,0.15); color: var(--wrong); border: 1px solid var(--wrong); }
+  .badge.q { background: rgba(96,165,250,0.15); color: var(--var10); border: 1px solid var(--var10); }
+  .badge.m { background: rgba(74,222,128,0.15); color: var(--correct); border: 1px solid var(--correct); }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    font-size: 0.88rem;
+  }
+
+  th, td {
+    border: 1px solid var(--border);
+    padding: 7px 10px;
+    text-align: left;
+  }
+
+  th { background: rgba(255,255,255,0.05); color: var(--muted); font-weight: 600; }
+  td { color: var(--text); }
+
+  .theory-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+  }
+
+  .theory-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+
+  .theory-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .theory-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .theory-list li {
+    padding: 4px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.88rem;
+    line-height: 1.5;
+    color: var(--text);
+  }
+
+  .theory-list li:last-child { border: none; }
+
+  .theory-list li b { color: var(--accent2); }
+
+  .highlight { color: var(--accent); font-weight: 600; }
+
+  .progress-bar {
+    height: 3px;
+    background: var(--border);
+    border-radius: 3px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent2), var(--accent));
+    border-radius: 3px;
+    animation: load 1s ease forwards;
+  }
+
+  @keyframes load {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+
+  .tip-box {
+    background: rgba(245,200,66,0.08);
+    border: 1px solid rgba(245,200,66,0.3);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 20px;
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .tip-box b { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<h1>📚 Давлат тили — Шпаргалка</h1>
+<p class="subtitle">8-вариант ва 10-вариант • 2025–2026 ўқув йили</p>
+<div class="progress-bar"><div class="progress-fill"></div></div>
+
+<div class="tip-box">
+  <b>💡 Совет:</b> Сначала прочитай теорию (3-я вкладка), потом разбери ответы по вариантам. Для каждого вопроса есть ответ + краткое объяснение — так лучше запомнишь!
+</div>
+
+<div class="tabs">
+  <div class="tab var10 active" onclick="showTab('v10')">📘 10-вариант</div>
+  <div class="tab var8" onclick="showTab('v8')">📗 8-вариант</div>
+  <div class="tab theory" onclick="showTab('theory')">🧠 Теория</div>
+</div>
+
+<!-- ===== 10-ВАРИАНТ ===== -->
+<div class="section active" id="v10">
+
+  <div class="card">
+    <div class="q-num">Саволь 1</div>
+    <span class="badge b">B — 4 ball</span>
+    <div class="q-text">Kelishik qo'shimchalari berilgan javoblarni toping</div>
+    <div class="answer-block">
+      <div class="answer-label">✅ Жавоб</div>
+      <div class="answer-text">–da, –dan, –ga, –ni, –ning, –gacha, –dagi</div>
+    </div>
+    <div class="explain">
+      <div class="explain-label">📖 Изоҳ</div>
+      <div class="explain-text">Келишик қўшимчалари: –ning (қаратқич), –ni (тушум), –ga (жўналиш), –da (ўрин-пайт), –dan (чиқиш), –gacha, –dagi — булар ҳам жой маъносини беради. –gan, –im, –lar — бошқа турдаги қўшимчалар (феъл, egalik, ko'plik).</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="q-num">Савол 2</div>
+    <span class="badge b">B — 4 ball</span>
+    <div class="q-text">Мосланг: Иборалар ва уларнинг маънолари</div>
+    <div class="answer-block">
+      <div class="answer-label">✅ Жавоб</div>
+      <div class="answer-text">1–c (сўх), 2–a (эски), 3–e (айёр), 4–b (хурсанд), 5–d (ширинсўз)</div>
+    </div>
+    <div class="explain">
+      <div class="explain-label">📖 Изоҳ</div>
+      <div class="explain-text">
+        1. "Ерга урсанг, кўкка сапчийди" = сўх (жуда фаол, тинч турмайдиган)<br>
+        2. "Алмисоқдан қолган" = эски (жуда қари, эскирган)<br>
+        3. "Илоннинг ёғини ялаган" = айёр (ҳийлакор)<br>
+        4. "Боши осмонга етди" = хурсанд (жуда қувонди)<br>
+        5. "Оғзидан бол томади" = ширинсўз (чиройли гапиради)
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="q-num">Савол 3</div>
+    <span class="badge b">B — 4 ball</span>
+    <div class="q-text">Фақат бир маъноли сўзлар берилган жавобларни аниқланг</div>
+    <div class="answer-block">
+      <div class="answer-label">✅ Жавоб</div>
+      <div class="answer-text">Ҳарф, Телефон, Қарор, Атама</div>
+    </div>
+    <div class="explain">
+      <div class="explain-label">📖 Изоҳ</div>
+      <div class="explain-text">
+        Кўп маъноли: Гул (гул — ўсимлик, гул — безак), Бош (бош — тана аъзоси, бош — бош бўлмоқ), Қалин (зич / ошна), Иссиқ (иссиқ — ҳарорат, иссиқ — меҳрибон). 
+        Бир маъноли: ҳарф, телефон, қарор, атама — фақат битта аниқ маъно беради.
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="q-num">Савол 4</div>
+    <span class="badge b">B — 4 ball</span>
+    <div class="q-text">Ҳар учала сўз билан маъно ҳосил қиладиган сўзни топинг: Қаттиқ овоз / Бўйи Узун / Кўп қаватли бино</div>
+    <div class="answer-block">
+      <div class="answer-label">✅ Жавоб</div>
+      <div class="answer-text">БАЛАНД — баланд овоз, бўйи баланд, кўп қаватли (баланд) бино</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="q-num">Савол 5</div>
+    <span class="badge b">B — 4 ball</span>
+    <div class="q-text">Шаклдош сўзлар (омонимлар) берилган жавобларни аниқланг</div>
+    <div class="answer-block">
+      <div class="answer-label">✅ Жавоб</div>
+      <div class="answer-text">Ўт, Бурч, Олма, Карам, Сулув</div>
+    </div>
+    <div class="explain">
+      <div class="explain-label">📖 Изоҳ</div>
+      <div class="explain-text">
+        Омонимлар = бир хил ёзилади, лекин маъно бошқа:<br>
+        • Ўт = ўт (ўсимлик) / ўт (ўт, оловдан) / ўт (ўтмоқ буйруқ)<br>
+        • Бурч = бурч (мажбурият) / бурч (сабзавот)<br>
+        • Олма = олма (мева) / олма (олмоқ + ма = олма!)<br>
+        • Карам = карам (сабзавот) / кارم (мурувват — арабча)<br>
+        • Сулув = сулув (чиройли) / сулув (ипак мата)
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="q-num">Савол 6</div>
+    <span class="badge q">Q — 4 ball</span>
+    <div class="q-text">Сўз бирикмаси қисмларини боғловчи воситалар</div>
+    <div class="answer-block">
+      <div class="answer-label">✅ Жавоб</div>
+      <div class="answer-text">Келишик қўшимчалари, Кўмакчилар, Эгалик қўшимчалари, маъно</div>
+    </div>
+    <div class="explain">
+      <div class="explain-label">📖 Изоҳ</div>
+      <div class="explain-text">Сўз бирикмасида қисмлар 3 усулда боғланади: 1) мослашув, 2) битишув, 3) бошқарув. Боғловчи воситалар: келишик қўшимчалари, кўмакчилар, эгалик қўшимчалари ва маъно (битишувда).</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="q-num">Савол 7</div>
+    <span class="badge q">Q — 4 ball</span>
+    <div class="q-text">Сўз бирикмалари ва гапларни гуруҳланг</div>
+    <div class="answer-block">
+      <div class="answer-label">✅ Жавоб</div>
+      <div class="answer-text">
+        Сўз бирикмалари: Мустақил Ватан, Икки қаватли мактаб, Обод маҳалла, Ёруғ кўчалар<br>
+        Гаплар: Ватанимиз – мустақил, Мактаб икки қаватли, Кўчалар ёруғ, Маҳалла обод
+      </div>
+    </div>
+    <div class="explain">
+      <div class="explain-label">📖 Изоҳ</div>
+      <div class="explain-text">Гапда кесим бор (нима? қандай? нима қилди?). Сўз бирикмасида аниқловчи + асосий сўз бор, лекин тўлиқ фикр йўқ.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="q-num">Савол 8</div>
+    <span class="badge q">Q — 4 ball</span>
+    <div class="q-text">Сўз бирикмаларини бириктириш усули билан мослаштиринг</div>
+    <div class="answer-block">
+      <div class="answer-label">✅ Жавоб</div>
+      <div class="answer-text">1 — A (мослашув), 2 — C (бошқарув), 3 — B (битишув)</div>
+    </div>
+    <div class="explain">
+      <div class="explain-label">📖 Изоҳ</div>
+      <div class="explain-text">
+        <b>Мослашув</b>: тиниқ дарё, безатилган стол — сифат+от<br>
+        <b>Битишув</b>: укамнинг иши, бизнинг кўча — эгалик<br>
+        <b>Бошқарув</b>: укам билан ўқимоқ, мусиқани тингламоқ — келишик/кўмакчи
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="q-num">Савол 9</div>
+    <span class="badge q">Q — 4 ball</span>
+    <div class="q-text">"Мақол" сўзини тасвирловчи сўз бирикмасини топинг</div>
+    <div class="answer-block">
+      <div class="answer-label">✅ Жавоб</div>
+      <div class="answer-text">Оталар сўзи</div>
+    </div>
+    <div class="explain">
+      <div class="explain-label">📖 Изоҳ</div>
+      <div class="explain-text">Мақол = "оталар сўзи" — бу ифода бевосита мақол маъносини беради. Бошқалари: fikr qaymog'i = ғоя, aql gimnastikasi = тест/топишмоқ, bilim bulog'i = китоб/таълим.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="q-num">Савол 10</div>
+    <span class="badge q">Q — 4 ball</span>
+    <div class="q-text">Уюшган ундалмалар қатнашган гапларни аниқланг</div>
+    <div class="answer-block">
+      <div class="answer-label">✅ Жавоб</div>
+      <div class="answer-text">2 ва 3: "Хонимлар ва жанноблар!" / "Муҳтарам оталар, оналар..."</div>
+    </div>
+    <div class="explain">
+      <div class="explain-label">📖 Изоҳ</div>
+      <div class="explain-text">Уюшган ундалма = бир неча ундалма бирга қатнашади (Хонимлар ва жанноблар; Оталар, оналар). Якка ундалма эмас — уюшган.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="q-num">Савол 11</div>
+    <span class="badge q">Q — 4 ball</span>
+    <div class="q-text">Бадиий услубга хос хусусиятлар</div>
+    <div class="answer-block">
+      <div class="answer-label">✅ Жавоб</div>
+      <div class="answer-text">Услубий бўёқдор ва кўчма маъноли сўзлар қўлланади + Воқеликни бадиий образлар орқали акс эттиради + Тингловчига эстетик таъсир этувчи услуб</div>
+    </div>
+    <div class="explain">
+      <div class="explain-label">📖 Изоҳ</div>
+      <div class="explain-text">
+        ❌ "Аралаш услуб" = публицистик<br>
+        ❌ "Тарғибот-ташвиқот" = публицистик<br>
+        ❌ "Қисқа, аниқ, қатъий шакл" = расмий<br>
+        ✅ Бадиий услуб: образ, метафора, эстетик таъсир, кўчма маъно
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="q-num">Савол 12</div>
+    <span class="badge q">Q — 4 ball</span>
+    <div class="q-text">Илмий услубга хос бирликлар</div>
+    <div class="answer-block">
+      <div class="answer-label">✅ Жавоб</div>
+      <div class="answer-text">Тажриба асосида, Атмосфера босими, Ўқ илдиз, Қўшма гап</div>
+    </div>
+    <div class="explain">
+      <div class="explain-label">📖 Изоҳ</div>
+      <div class="explain-text">Илмий услуб: терминлар, аниқ атамалар, илмий иборалар. ❌ "Зафар қучмоқ", "Юксак орзулар" — бадиий/публицистик.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="q-num">Савол 13</div>
+    <span class="badge q">Q — 4 ball</span>
+    <div class="q-text">Ажратилган бўлакларни ўз ўрнига қўйинг</div>
+    <div class="answer-block">
+      <div class="answer-label">✅ Жавоб</div>
+      <div class="answer-text">1–D (кўзим қорасини), 2–C (қўзичоғим), 3–A (оналарини → оромим), 4–B (нажот фаришта)</div>
+    </div>
+    <div class="explain">
+      <div class="explain-label">📖 Изоҳ</div>
+      <div class="explain-text">
+        1. "Кумушбиби — <b>кўзим қорасини</b> — кириб келди" (аниқловчи)<br>
+        2. "Фарзандимни, <b>қўзичоғим</b>, эл арда бўлсин" (мурожаат)<br>
+        3. "Ўғлим, <b>оромим</b>, ухлаяпти" (ундалма/аниқловчи)<br>
+        4. "Ватанимизни — <b>нажот фаришта</b> — асрашимиз" (шарҳловчи)
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="q-num">Савол 14 (матн)</div>
+    <span class="badge q">Q — 4 ball</span>
+    <div class="q-text">Матнда нечта ўринда киритмалар қатнашган?</div>
+    <div class="answer-block">
+      <div class="answer-label">✅ Жавоб</div>
+      <div class="answer-text">Икки ўринда — "албатта" ва яна биттаси</div>
+    </div>
+    <div class="explain">
+      <div class="explain-label">📖 Изоҳ</div>
+      <div class="explain-text">Матнда: "...мактабни яхши баҳоларга битиришим, <b>албатта</b>..." — бу киритма. Киритмалар гапга грамматик боғланмайди, уларни олиб ташласа гап маъноси ўзгармайди.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="q-num">Савол 15</div>
+    <span class="badge q">Q — 4 ball</span>
+    <div class="q-text">Уюшган бўлакларни мослаштиринг</div>
+    <div class="answer-block">
+      <div class="answer-label">✅ Жавоб</div>
+      <div class="answer-text">1–d (аниқловчи), 2–b (эга), 3–a (кесим), 4–e (ҳол), 5–c (тўлдирувчи)</div>
+    </div>
+    <div class="explain">
+      <div class="explain-label">📖 Изоҳ</div>
+      <div class="explain-text">
+        1. "баланд, аммо майин овози" — аниқловчи уюшган<br>
+        2. "қизлар ва ўғил болалар" — эга уюшган<br>
+        3. "аълочи ва жамоатчисиз" — кесим уюшган<br>
+        4. "гоҳ шовқин солиб, гоҳ тинч" — ҳол уюшган<br>
+        5. "она ва Ватан ҳақида" — тўлдирувчи уюшган
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="q-num">Савол 16</div>
+    <span class="badge q">Q — 4 ball</span>
+    <div class="q-text">Фақат сўроқ олмошлари билан ҳосил қилинган сўроқ гаплар</div>
+    <div class="answer-block">
+      <div class="answer-label">✅ Жавоб</div>
+      <div class="answer-text">1 (қаерда), 3 (нечта), 4 (қачон), 5 (қандай)</div>
+    </div>
+    <div class="explain">
+      <div class="explain-label">📖 Изоҳ</div>
+      <div class="explain-text">❌ "Вазифани бажардингми?" — сўроқ юкламаси билан (-ми). ❌ "Хатни кеча олдими?" — ҳам -ми юкламаси. ✅ Сўроқ олмошлари: қаерда, нечта, қачон, қандай, ким, нима, қайси.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="q-num">Савол 17</div>
+    <span class="badge q">Q — 4 ball</span>
+    <div class="q-text">Мосланг: Гап турлари</div>
+    <div class="answer-block">
+      <div class="answer-label">✅ Жавоб</div>
+      <div class="answer-text">1–b (истак), 2–a (дарак), 3–d (сўроқ), 4–c (буйруқ)</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="q-num">Савол 18–19 (Матн: Робототехника)</div>
+    <span class="badge q">Q — 8+12 ball</span>
+    <div class="q-text">Матн асосидаги топшириқлар</div>
+    <div class="answer-block">
+      <div class="answer-label">✅ Сарлавҳа учун</div>
+      <div class="answer-text">"Робототехника — келажак касби" ёки "Робототехника ва унинг аҳамияти"</div>
+    </div>
+    <div class="explain">
+      <div class="explain-label">📖 Матн тури</div>
+      <div class="explain-text">Бу матн — <b>илмий-оммабоп услуб</b> (илмий мавзу, лекин ҳаммага тушунарли тилда ёзилган)</div>
+    </div>
+    <div class="explain" style="margin-top:8px">
+      <div class="explain-label">📖 Кўчирма → Ўзлаштирма</div>
+      <div class="explain-text">
+        Кўчирма: Муҳандислардан бири: "Роботлар мураккаб ва такрорий ишларни инсондан кўра аниқроқ бажаради", — деб таъкидлаган.<br><br>
+        Ўзлаштирма: Муҳандислардан бири роботлар мураккаб ва такрорий ишларни инсондан кўра аниқроқ бажаришини таъкидлаган.
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="q-num">Савол 20 (Феъл замонлари — 12 ball)</div>
+    <span class="badge m">M — 12 ball</span>
+    <div class="q-text">Матндаги феъллар: "Хоразмлик улуғ аллома Нажмиддин Кубро..."</div>
+    <div class="answer-block">
+      <div class="answer-label">✅ Феъллар ва замонлари</div>
+      <div class="answer-text">
+        яшаб келмоқда — ҳозирги замон<br>
+        ёзилган — ўтган замон (сифатдош)<br>
+        (асосий феъл: "яшаб келмоқда")
+      </div>
+    </div>
+    <div class="explain">
+      <div class="explain-label">📖 Туслаш (ўтган замон)</div>
+      <div class="explain-text">
+        Мен яшаб келдим<br>
+        Сен яшаб келдинг<br>
+        У яшаб келди<br>
+        Биз яшаб келдик<br>
+        Сизлар яшаб келдинглар<br>
+        Улар яшаб келдилар
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== 8-ВАРИАНТ ===== -->
+<div class="section" id="v8">
+
+  <div class="card">
+    <div class="q-num">Савол 1</div>
+    <span class="badge b">B — 4 ball</span>
+    <div class="q-text">Қаратқич келишиги белгисиз қўлланган жавоблар</div>
+    <div class="answer-block">
+      <div class="answer-label">✅ Жавоб</div>
+      <div class="answer-text">Мактаб боғига, Навоий ғазалларидан, Қизлар ариқ бўйида</div>
+    </div>
+    <div class="explain">
+      <div class="explain-label">📖 Изоҳ</div>
+      <div class="explain-text">Қаратқич белгисиз = "–нинг" қўшимчаси тушириб қолдирилган: "Мактаб боғи" → "мактабнинг боғи" ўрнига. "Навоий ғазаллари" → "Навоийнинг ғазаллари". Бу ўзбек тилида жуда кенг тарқалган ҳодиса.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="q-num">Савол 2</div>
+    <span class="badge b">B — 4 ball</span>
+    <div class="q-text">"Ташвиш тортмоқ" иборасининг антоними</div>
+    <div class="answer-block">
+      <div class="answer-label">✅ Жавоб</div>
+      <div class="answer-text">Кўнгли ёришди, Юраги ёришди, Кўнгlidаги ғашлик тарқалди</div>
+    </div>
+    <div class="explain">
+      <div class="explain-label">📖 Изоҳ</div>
+      <div class="explain-text">"Ташвиш тортмоқ" = хавотирланмоқ, қайғурмоқ. Антоними = тинчланмоқ, хотиржам бўлмоқ. ❌ "Кўнгли хира", "Таъби тирриқ", "Кўнгли ғашланди" — булар синоним (ҳамма маъно яқин). ✅ Ёришди, ғашлик тарқалди — ЗИД маъно.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="q-num">Савол 3</div>
+    <span class="badge b">B — 4 ball</span>
+    <div class="q-text">Кўчма маънодаги сўзлар берилган жавоблар</div>
+    <div class="answer-block">
+      <div class="answer-label">✅ Жавоб</div>
+      <div class="answer-text">Ширин бола, Алоқани узди, Олтин куз, Мажбуриятни олмоқ</div>
+    </div>
+    <div class="explain">
+      <div class="explain-label">📖 Изоҳ</div>
+      <div class="explain-text">
+        ✅ Кўчма маъно: "ширин бола" (ширин — таъм эмас, хулқ), "алоқани узди" (уздмоқ — жисмоний эмас), "олтин куз" (олтин — металл эмас, қимматлик), "мажбуриятни олмоқ" (олмоқ — қўлга олиш эмас)<br>
+        ❌ Тўғри маъно: ширин қовун, арқонни узди, олтин узук, кетмон олмоқ
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="q-num">Савол 4</div>
+    <span class="badge b">B — 4 ball</span>
+    <div class="q-text">Ҳар учала сўз билан маъно ҳосил қиладиган сўз: Машаққатли / Вазмин / Азобли</div>
+    <div class="answer-block">
+      <div class="answer-label">✅ Жавоб</div>
+      <div class="answer-text">ОҒИР — оғир меҳнат, оғир (вазмин) одам, оғир турмуш</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="q-num">Савол 5</div>
+    <span class="badge b">B — 4 ball</span>
+    <div class="q-text">Зид маъноли сўзлар (антонимлар) берилган жавоблар</div>
+    <div class="answer-block">
+      <div class="answer-label">✅ Жавоб</div>
+      <div class="answer-text">Соғлом–касал, Содда–айёр, Ёпиқ–очиқ, Уруш–тинчлик</div>
+    </div>
+    <div class="explain">
+      <div class="explain-label">📖 Изоҳ</div>
+      <div class="explain-text">
+        ❌ Синоним жуфтлар (маъно яқин): Еринчоқ–дангаса, Буюк–улуғ, Таом–овқат, Ҳамма–барча<br>
+        ✅ Антоним жуфтлар (зид маъно): соғлом≠касал, содда≠айёр, ёпиқ≠очиқ, уруш≠тинчлик
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="q-num">Савол 6</div>
+    <span class="badge q">Q — 4 ball</span>
+    <div class="q-text">Сўз бирикмасига хос ҳукмлар</div>
+    <div class="answer-block">
+      <div class="answer-label">✅ Жавоб</div>
+      <div class="answer-text">Икки мустақил сўздан иборат + Тобе қисми иккинчи даражали бўлак + Сўзлар маъно жиҳатдан боғланади + Грамматик боғланади</div>
+    </div>
+    <div class="explain">
+      <div class="explain-label">📖 Изоҳ</div>
+      <div class="explain-text">❌ "Сўзлар ўзаро тенг ва тобе боғланади" — нотўғри. Сўз бирикмасида фақат ТОБЕ боғланиш (hokim + tobe). Тенг боғланиш — уюшган бўлаклар.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="q-num">Савол 7</div>
+    <span class="badge q">Q — 4 ball</span>
+    <div class="q-text">Шакл жиҳатдан сўз бирикмасига ўхшайдиган бирлик</div>
+    <div class="answer-block">
+      <div class="answer-label">✅ Жавоб</div>
+      <div class="answer-text">Иборалар (фразеологизмлар)</div>
+    </div>
+    <div class="explain">
+      <div class="explain-label">📖 Изоҳ</div>
+      <div class="explain-text">Ибора = кўринишда сўз бирикмасига ўхшайди (икки сўз), лекин маъноси бутунлай кўчма, бутун ҳолда лексик маъно беради. "Қўл узатмоқ" — шакли бирикма, маъноси кўчма.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="q-num">Савол 8</div>
+    <span class="badge q">Q — 4 ball</span>
+    <div class="q-text">Сўз бирикмаларини бириктириш усули билан мослаштиринг</div>
+    <div class="answer-block">
+      <div class="answer-label">✅ Жавоб</div>
+      <div class="answer-text">1 — C (мослашув → битишув), 2 — B (битишув), 3 — A (бошқарув)</div>
+    </div>
+    <div class="explain">
+      <div class="explain-label">📖 Изоҳ</div>
+      <div class="explain-text">
+        1. олма шарбати, маҳалланинг қариялари, китобнинг саҳифаси → <b>битишув</b> (эгалик/–нинг)<br>
+        2. ўқиган бола, чиндан ишонмоқ, ростдан гапирмоқ → <b>мослашув</b>? Йўқ — <b>битишув</b> (қўшимчасиз)<br>
+        3. дафтарга ёзмоқ, шаҳардан қайтмоқ, сув ичмоқ → <b>бошқарув</b> (келишик билан)
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="q-num">Савол 9</div>
+    <span class="badge q">Q — 4 ball</span>
+    <div class="q-text">Географик жой номини англатадиган тасвирий ифода</div>
+    <div class="answer-block">
+      <div class="answer-label">✅ Жавоб</div>
+      <div class="answer-text">Шарқ маргариди (Самарқанд), Дунё томи (Помир/Ҳимолай), Кунчиқар мамлакат (Япония)</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="q-num">Савол 10</div>
+    <span class="badge q">Q — 4 ball</span>
+    <div class="q-text">Ёйиқ ундалмалар қатнашган гаплар</div>
+    <div class="answer-block">
+      <div class="answer-label">✅ Жавоб</div>
+      <div class="answer-text">2 ва 4: "Эй менинг дўстларим..." / "Азиз синфдошлар! Бу шарафли ишга..."</div>
+    </div>
+    <div class="explain">
+      <div class="explain-label">📖 Изоҳ</div>
+      <div class="explain-text">Ёйиқ ундалма = ундалмага аниқловчи ёки бошқа бўлак бириккан. "Эй МЕНИНГ ДЎСТЛАРИМ" — "менинг" аниқловчи. "АЗИЗ синфдошлар" — "азиз" аниқловчи.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="q-num">Савол 11</div>
+    <span class="badge q">Q — 4 ball</span>
+    <div class="q-text">Omon Matjon матни қайси услубга хос?</div>
+    <div class="answer-block">
+      <div class="answer-label">✅ Жавоб</div>
+      <div class="answer-text">Бадиий услуб</div>
+    </div>
+    <div class="explain">
+      <div class="explain-label">📖 Изоҳ</div>
+      <div class="explain-text">"Ҳаёт – ажойиб ўқитувчи..." — метафора, образли тил, шоир асари. Бу бадиий услуб. Омон Матжон — ўзбек шоири.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="q-num">Савол 12</div>
+    <span class="badge q">Q — 4 ball</span>
+    <div class="q-text">Расмий услубга хос хусусиятлар</div>
+    <div class="answer-block">
+      <div class="answer-label">✅ Жавоб</div>
+      <div class="answer-text">Давлат идоралари ҳужжатлари + Қисқа, аниқ, барча учун тушунарли + Қисқартма сўзлар ишлатилади + Ариза, тилхат, такlifnoma шу услубда</div>
+    </div>
+    <div class="explain">
+      <div class="explain-label">📖 Изоҳ</div>
+      <div class="explain-text">
+        ❌ "Тарғибот-ташвиқот" = публицистик услуб<br>
+        ❌ "Услубий бўёқдор сўзлар" = бадиий услуб<br>
+        ❌ "Долзарб масалаларни таъсирчан шаклда" = публицистик
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="q-num">Савол 13</div>
+    <span class="badge q">Q — 4 ball</span>
+    <div class="q-text">Ажратилган бўлакларни ўз ўрнига қўйинг</div>
+    <div class="answer-block">
+      <div class="answer-label">✅ Жавоб</div>
+      <div class="answer-text">1–B (пастга), 2–A (Ҳалимнинг укасида), 3–C (Адҳам Аъзамовичдан), 4–D (Ленинград остонасида)</div>
+    </div>
+    <div class="explain">
+      <div class="explain-label">📖 Изоҳ</div>
+      <div class="explain-text">
+        1. "Дадам ҳарсиллаганча нариги томонга — <b>пастга</b> — тушди"<br>
+        2. "Унда, <b>Ҳалимнинг укасида</b>, қизиқарли китоблар кўп"<br>
+        3. "Мен директордан, <b>Адҳам Аъзамовичдан</b>, рухсат олдим"<br>
+        4. "У фронтда, <b>Ленинград остонасида</b>, ҳалок бўлди"
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="q-num">Савол 14</div>
+    <span class="badge q">Q — 4 ball</span>
+    <div class="q-text">Киритмаларни ўз ўрнига қўйиб мослаштиринг</div>
+    <div class="answer-block">
+      <div class="answer-label">✅ Жавоб</div>
+      <div class="answer-text">1–C (Чўлпоннинг шеърида ёзилишича), 2–A (бу қоидани юз марта айтганман), 3–D (шекилли), 4–B (афтидан)</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="q-num">Савол 15</div>
+    <span class="badge q">Q — 4 ball</span>
+    <div class="q-text">Ҳол уюшган гаплар</div>
+    <div class="answer-block">
+      <div class="answer-label">✅ Жавоб</div>
+      <div class="answer-text">2 ва 4: "Укам дам ҳазил билан, дам жиддий сўради" / "Томлардан, ириган деворлардан буғ кўтарила бошлади"</div>
+    </div>
+    <div class="explain">
+      <div class="explain-label">📖 Изоҳ</div>
+      <div class="explain-text">
+        2. "дам ҳазил билан, дам жиддий" — икки ҳол уюшган<br>
+        3. "Томлардан, деворлардан" — тўлдирувчи эмас, жой ҳоли<br>
+        ❌ 1 ва 4: "кеча эрталаб" — уюшмаган (иккаласи алоҳида маъно), "бугун эрталаб" — ҳам уюшмаган
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="q-num">Савол 16</div>
+    <span class="badge q">Q — 4 ball</span>
+    <div class="q-text">Гапларни ифода мақсадига кўра гуруҳланг</div>
+    <div class="answer-block">
+      <div class="answer-label">✅ Жавоб</div>
+      <div class="answer-text">
+        Дарак гаплар: 1 (об-ҳаво...) ва 4 (онамни табрикладим)<br>
+        Сўроқ гаплар: 2 (сўнги бор ким кўрган?) ва 3 (ҳамма имтиҳонга тайёрми?)
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="q-num">Савол 17</div>
+    <span class="badge q">Q — 4 ball</span>
+    <div class="q-text">Риторик сўроқ гаплар</div>
+    <div class="answer-block">
+      <div class="answer-label">✅ Жавоб</div>
+      <div class="answer-text">1, 3, 4, 6, 7 — барча "ким билмайди?", "мумkinmi?", "kim uras oladi?", "barmi?" гаплари</div>
+    </div>
+    <div class="explain">
+      <div class="explain-label">📖 Изоҳ</div>
+      <div class="explain-text">Риторик сўроқ = жавоб кутилмайди, аслида дарак ёки ундов маъноси бор. ❌ "Қадамларингизга ҳасанот!" — ундов гап. ❌ "Инсон илм ва меҳнат билан бахтли бўлади" — дарак гап.</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="q-num">Савол 18–19 (Дурраж ҳикояси)</div>
+    <span class="badge q">Q — 8 ball</span>
+    <div class="q-text">Гапларни изчилликда боғлаб матнга айлантиринг</div>
+    <div class="answer-block">
+      <div class="answer-label">✅ Тўғри тартиб</div>
+      <div class="answer-text">3 → 1 → 2 → 4 → 5</div>
+    </div>
+    <div class="explain">
+      <div class="explain-label">📖 Матн тури</div>
+      <div class="explain-text">Бу матн — <b>бадиий услуб</b> (ҳайвонлар ҳақидаги масал/ҳикоя)</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="q-num">Савол 20 (Феъл замонлари)</div>
+    <span class="badge m">M — 12 ball</span>
+    <div class="q-text">Матн: "Спортчиларимиз..."</div>
+    <div class="answer-block">
+      <div class="answer-label">✅ Феъллар ва замонлари</div>
+      <div class="answer-text">
+        ҳимоя қилиб келмоқдалар — ҳозирги замон (давом этаётган)<br>
+        таниtишga hissa qo'shyapti — ҳозирги замон<br>
+        бўлмаган — ўтган замон сифатдош
+      </div>
+    </div>
+    <div class="explain">
+      <div class="explain-label">📖 Келаси замонда гаплар тузиш</div>
+      <div class="explain-text">
+        Спортчиларимиз Осиё ва Жаҳон чемпионатларида мамлакатимиз шарафини муносиб ҳимоя <b>қиладилар</b>.<br>
+        Улар Ватанимиз номини янада кўпроқ таниtади.<br>
+        Ўзбекистон спортчилари ҳеч кимдан кам <b>бўлмайди</b>.
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="q-num">Савол 21 (Донишманд ҳикояси)</div>
+    <span class="badge m">M — 12 ball</span>
+    <div class="q-text">Донишм
